@@ -113,15 +113,17 @@ Diese Route ist nur mit Access Token benutzbar
 ### CURL Beispiel
 ```
 curl https://eat-sleep-nintendo-repeat.eu/api/v1/auth/keys \
-     -H "Authorization: Token <dein API Schlüssel>"
+     -H "Authorization: Access <dein Access Token>"
 ```
 
 ### Response
 ```json
 [{
-    "id": "Qc1TMm0555UBNDcRxN3g",
+    "id": "LYSs2ccZDTVsSKho0TJa",
     "name": "Development",
-    "creation_date": "2021-08-29T19:36:42.564Z"
+    "creation_date": "2021-08-30T18:06:16.687Z",
+    "cors_allowed": false,
+    "cors": null
 }]
 ```
 
@@ -139,18 +141,48 @@ Diese Route ist nur mit Access Token benutzbar
 ### CURL Beispiel
 ```
 curl -X POST https://eat-sleep-nintendo-repeat.eu/api/v1/auth/keys \
-     -H "Authorization: Token <dein API Schlüssel>" \
+     -H "Authorization: Access <dein Access Token>" \
      -d "{\"name\": \"Name for API Key\"}"
 ```
 
 ### Response
 ```json
 {
-    "id": "hBLZpYqyjjPpV0MYrHAc",
-    "name": "Name for API Key",
-    "creation_date": "2021-08-29T21:23:19.727Z",
-    "last_call": null,
-    "api_key": "5uQhC-Tr4hto20IUWnXTA3YaOuYU0NAEZ-IK8vuMnO37JB9PBAt6Vzonh9Y-fp5ixO5ky6CoRs9zSR2225UTZ5KKux60pMu35Ldk2rbtimGNX1-pJ23OYShk"
+    "id": "8VFPv0fO5rbJHN2uv60Z",
+    "name": "test key",
+    "creation_date": "2021-08-30T18:33:54.888Z",
+    "cors_allowed": false,
+    "cors": null,
+    "api_key": "U7DGRy9gWm_XpbSjKtVcqHSY3cnzYKQQwKvO9Y-_CFNImCllRzb9rtFYXIL7nEuMHhAjCamBEX1GVkJJ6dyrhNme7CkpZyNoW13zppdsZyOLFGFruo7P_UAW"
+}
+```
+# PUT /auth/keys/:keyid
+Bearbeitet einen vorhandenen Key
+
+### Authorization Hinweise
+Diese Route ist nur mit Access Token benutzbar
+
+### Zu übergebende Daten
+| Body             | Details                                                                        |
+|------------------|--------------------------------------------------------------------------------|
+| name (String)    | Der Name des API Keys welcher maximal 20 Zeichen lang sein kann                |
+| cors (String)    | Eine URL die als CORS Header bei Anfragen des Keys zurück gesendet werden soll |
+
+### CURL Beispiel
+```
+curl -X POST https://eat-sleep-nintendo-repeat.eu/api/v1/auth/keys \
+     -H "Authorization: Access <dein Access Token>" \
+     -d "{\"name\": \"edited test key\", \"cors\": \"https://mydomain.com\"}"
+```
+
+### Response
+```json
+{
+    "id": "8VFPv0fO5rbJHN2uv60Z",
+    "name": "edited test key",
+    "creation_date": "2021-08-30T18:33:54.888Z",
+    "cors_allowed": true,
+    "cors": "https://mydomain.com"
 }
 ```
 
@@ -163,7 +195,7 @@ Diese Route ist nur mit Access Token benutzbar
 ### CURL Beispiel
 ```
 curl -X DELETE https://eat-sleep-nintendo-repeat.eu/api/v1/auth/keys/hBLZpYqyjjPpV0MYrHAc \
-     -H "Authorization: Token <dein API Schlüssel>"
+     -H "Authorization: Access <dein Access Token>"
 ```
 
 ### Response
