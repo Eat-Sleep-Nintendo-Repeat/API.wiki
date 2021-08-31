@@ -37,8 +37,11 @@ curl https://eat-sleep-nintendo-repeat.eu/api/v1/exapleroute \
 ```
 
 ### <a name="CORS"></a> CORS - Cross-Origin Resource Sharing
-Im allgemeinen gibt die Eat, Sleep, Nintendo, Repeat API keine CORS Header zurück. CORS Header müssen erst von uns für jeden API Key manuell aktiviert werden, und ist nach manueller Aktivierung auch nur für ɢᴇᴛ Anfragen verfügbar. Wenn du unsere API mit einen mit einem CORS Header benutzen möchtest, musst du uns Kontaktieren und optimaler Weise auch begründen für was du CORS brauchst.
+Im allgemeinen gibt die Eat, Sleep, Nintendo, Repeat API keine CORS Header zurück. CORS Header müssen erst von uns für jeden API Key manuell aktiviert werden. Ein "CORS aktivierter API Key" ist dann nur noch für GET Anfragen benutzbar. Dies ist eine Maßnahme gegen Missbrauch des Keys, da CORS Header nur für Browser wichtig sind und dort verwendete API Keys öffentlich wären. Wenn du einen API Key zu einem "CORS aktivierten API Key" umwandeln möchtest dann [musst du uns kontaktieren](mailto:public@dustin-dm.de?subject=cross-origin%20resource%20sharing%20api%20key), da dies nur per manuellen Database eingriff geändert werden kann.
 
+Du kannst einen CORS aktivierten API Key an seinem "CORS Berechtigung" Status im API Panel der Usersettings im offiziellen UI erkennen. Dort kannst du dann auch unter "Key bearbeiten" die Origin des CORS Headers festlegen. Hierbei ist zu beachten das jegliche Wilcards wie z.B "*" nicht zu verwenden sind, und das nur eine Origin festgelegt werden kann und darf!
+
+![UI Tokens Panel Screenshot](https://i.ibb.co/2v6pFM5/Unbenannt.png)
 
 ## Fehler
 ### <a name="errorcodes"></a> Fehlercodes
