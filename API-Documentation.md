@@ -319,6 +319,53 @@ curl https://eat-sleep-nintendo-repeat.eu/api/v1/users?id=330380702505762817,874
 }]
 ```
 
+# GET /users/toplist
+Listet User in eine Topliste basierend auf ihren Rank auf
+
+### Zu übergebene Daten
+| Query | Details                                     |
+|-------|---------------------------------------------|
+| max   | Anzahl an Usern die gelistet werden sollen (Standart is 10) |
+
+### CURL Beispiel
+```
+curl https://eat-sleep-nintendo-repeat.eu/api/v1/users/toplist?max=3 \
+     -H "Authorization: Token <dein API Schlüssel>"
+
+```
+
+### Response
+```json
+[{
+    "id": "330380702505762817",
+    "username": "Dustin_DM",
+    "discriminator": "0254",
+    "avatar": "7eff755160b75f4bfb83c4fed8902530",
+    "type": 99,
+    "typeword": "Admin",
+    "serverbooster": true,
+    "rank": 136
+}, {
+    "id": "419227063652974592",
+    "username": "Vlasdor",
+    "discriminator": "3248",
+    "avatar": "0422c0836ecc046a98a3a167bf106496",
+    "type": 99,
+    "typeword": "Admin",
+    "serverbooster": true,
+    "rank": 122
+}, {
+    "id": "647816221164699658",
+    "username": "lol_lul_",
+    "discriminator": "2076",
+    "avatar": "43b3f548e7af16baa7b6e40829124787",
+    "type": 1,
+    "typeword": "Member",
+    "serverbooster": true,
+    "rank": 111
+}]
+```
+
 # <a name="coins"></a> GET /coins/:DiscordUserId
 Alle Informationen zum Coin Status eines Users
 
@@ -341,23 +388,24 @@ curl https://eat-sleep-nintendo-repeat.eu/api/v1/coins/330380702505762817 \
         "username": "Dustin_DM",
         "avatar": "7eff755160b75f4bfb83c4fed8902530",
         "type": 99,
+        "typeword": "Admin",
         "booster": true
     },
     "coindata": {
-        "amount": 64881,
+        "amount": 65630,
         "log": [{
             "description": "daily coins",
             "value": 150,
             "date": "2021-03-11T21:17:41.551Z"
         }],
-        "last_daily": "2021-08-27T20:12:58.105Z",
+        "last_daily": "2021-09-02T19:43:52.586Z",
         "purchases": [{
             "date": "2021-06-07T16:39:34.020Z",
             "active": true,
             "_id": "60be4bc6aa9493293441a466",
             "id": 5
-        }]
-    }
+        }
+    ]}
 }
 ```
 
